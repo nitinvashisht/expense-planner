@@ -1,0 +1,26 @@
+name: Feature Request
+description: Propose a new feature or enhancement (remember MVP is offline-only).
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Goal
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Note whether logic belongs in shared/ (Android + future iOS) or androidApp/.
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Target Phase
+      options:
+        - "MVP (offline-only, local SQLite)"
+        - "Phase 2 (iOS / Google OAuth 2.0 / optional cloud sync)"
+    validations:
+      required: true

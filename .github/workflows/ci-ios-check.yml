@@ -1,0 +1,24 @@
+name: iOS Check (Phase 2 Placeholder)
+
+# Kept manual-only (workflow_dispatch) while the repository is PRIVATE so macOS
+# runners do not consume the monthly free compute allowance ($0.062/min on private repos).
+# Once the repo is PUBLIC and iosApp/ Xcode project is added, add pull_request path filters.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ios-placeholder:
+    name: Verify iOS scaffolding status
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check if Xcode project exists yet
+        run: |
+          if [ ! -d "iosApp/ExpensePlanner.xcodeproj" ]; then
+            echo "iosApp/ Xcode project is not added yet (Phase 2). See iosApp/README.md."
+            exit 0
+          fi
+          echo "Xcode project detected — switch this job to macos-latest to build Shared.xcframework + iosApp."

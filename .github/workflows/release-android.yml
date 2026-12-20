@@ -1,0 +1,46 @@
+name: Android Release APK (Pre-release)
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-debug-preview:
+    name: Build & attach APK to GitHub Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle with caching
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK (unsigned debug preview for MVP sideloading)
+        run: ./gradlew :shared:jvmTest :androidApp:assembleDebug
+
+      # Phase 2 (Signed Release): Add GitHub Secrets (KEYSTORE_BASE64, KEYSTORE_PASSWORD,
+      # KEY_ALIAS, KEY_PASSWORD) and switch to assembleRelease / bundleRelease.
+
+      - name: Publish GitHub Release with downloadable APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: true
+          generate_release_notes: true
+          files: androidApp/build/outputs/apk/debug/androidApp-debug.apk

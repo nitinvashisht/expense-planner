@@ -1,0 +1,101 @@
+-- Offline-first SQLite schema managed by SQLDelight.
+-- Keep docs/database/schema.md synchronized whenever this file changes.
+
+CREATE TABLE IF NOT EXISTS category (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE,
+    color_hex TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS expense (
+    id TEXT NOT NULL PRIMARY KEY,
+    title TEXT NOT NULL,
+    amount_minor INTEGER NOT NULL,
+    currency_code TEXT NOT NULL DEFAULT 'INR',
+    category_id TEXT NOT NULL,
+    note TEXT NOT NULL DEFAULT '',
+    created_at_epoch_ms INTEGER NOT NULL,
+    FOREIGN KEY (category_id) REFERENCES category(id)
+);
+
+CREATE TABLE IF NOT EXISTS budget (
+    id TEXT NOT NULL PRIMARY KEY,
+    category_id TEXT NOT NULL,
+    limit_minor INTEGER NOT NULL,
+    currency_code TEXT NOT NULL DEFAULT 'INR',
+    month_key TEXT NOT NULL,
+    FOREIGN KEY (category_id) REFERENCES category(id),
+    UNIQUE (category_id, month_key)
+);
+
+CREATE TABLE IF NOT EXISTS app_log (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    level TEXT NOT NULL,
+    tag TEXT NOT NULL,
+    message TEXT NOT NULL,
+    stack_trace TEXT,
+    created_at_epoch_ms INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_expense_created_at ON expense(created_at_epoch_ms DESC);
+CREATE INDEX IF NOT EXISTS idx_app_log_created_at ON app_log(created_at_epoch_ms DESC);
+
+-- Categories
+insertCategory:
+INSERT OR IGNORE INTO category(id, name, color_hex)
+VALUES (?, ?, ?);
+
+selectAllCategories:
+SELECT id, name, color_hex
+FROM category
+ORDER BY name ASC;
+
+-- Expenses
+insertExpense:
+INSERT INTO expense(id, title, amount_minor, currency_code, category_id, note, created_at_epoch_ms)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+selectAllExpenses:
+SELECT e.id, e.title, e.amount_minor, e.currency_code, e.category_id, c.name AS category_name, e.note, e.created_at_epoch_ms
+FROM expense e
+JOIN category c ON c.id = e.category_id
+ORDER BY e.created_at_epoch_ms DESC;
+
+selectTotalAmountMinor:
+SELECT COALESCE(SUM(amount_minor), 0) AS total_minor
+FROM expense;
+
+deleteExpenseById:
+DELETE FROM expense
+WHERE id = ?;
+
+-- Budgets
+upsertBudget:
+INSERT OR REPLACE INTO budget(id, category_id, limit_minor, currency_code, month_key)
+VALUES (?, ?, ?, ?, ?);
+
+selectBudgetsByMonth:
+SELECT id, category_id, limit_minor, currency_code, month_key
+FROM budget
+WHERE month_key = ?
+ORDER BY category_id ASC;
+
+-- Local-only device error & diagnostic logs (zero cloud upload in MVP)
+insertLog:
+INSERT INTO app_log(level, tag, message, stack_trace, created_at_epoch_ms)
+VALUES (?, ?, ?, ?, ?);
+
+selectRecentLogs:
+SELECT id, level, tag, message, stack_trace, created_at_epoch_ms
+FROM app_log
+ORDER BY id DESC
+LIMIT ?;
+
+pruneLogsKeepingLatest:
+DELETE FROM app_log
+WHERE id NOT IN (
+    SELECT id FROM app_log ORDER BY id DESC LIMIT ?
+);
+
+clearAllLogs:
+DELETE FROM app_log;
