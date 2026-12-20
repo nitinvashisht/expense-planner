@@ -37,7 +37,7 @@ jobs:
           packages: "platform-tools platforms;android-35 build-tools;35.0.0"
 
       - name: Setup Gradle with caching
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Run shared KMP & Android unit tests + build debug APK
         run: ./gradlew :shared:jvmTest :androidApp:testDebugUnitTest :androidApp:assembleDebug --stacktrace
