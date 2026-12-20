@@ -15,11 +15,11 @@ Last updated: `2026-12-20`
 - [ ] Headless screenshot tests (Roborazzi/Paparazzi) on Linux CI
 
 ## Phase 2 — Community Launch & Cross-Platform Expansion
-- [ ] Switch `nitinvashisht/expense-planner` from `PRIVATE` to `PUBLIC` (unlocks unlimited free standard Linux/macOS CI + CodeQL)
-- [ ] Enable branch protection, GitHub Discussions, and `good first issue` labels
+- [x] Switch `nitinvashisht/expense-planner` from `PRIVATE` to `PUBLIC` (unlocks unlimited free standard Linux/macOS CI + CodeQL)
+- [ ] Enable Dependabot alerts, Secret scanning + Push protection, CodeQL, GitHub Discussions, and `good first issue` labels
 - [ ] Add **Google OAuth 2.0** implementation of `AuthRepository`
 - [ ] Attach **iOS SwiftUI shell** (`iosApp/`) consuming `:shared` and enable `macos-latest` CI
-- [ ] Evaluate **AGP 9.x / Kotlin 2.5.x** toolchain upgrade (requires SDK Build Tools 36+)
+- [ ] Coordinated **AGP 9.1+ / Kotlin 2.5.x / SQLDelight 2.4.x / `kotlinx-datetime 0.8+` / `core-ktx 1.20+` / `compileSdk 37`** upgrade PR (picks up upstream Kotlin compiler vulnerable-dep fixes)
 
 ## Phase 3 — Optional Cloud Sync & Store Publishing
 - [ ] Choose backend host (Google Cloud/Firebase vs AWS — see `backend/README.md`)

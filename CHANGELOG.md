@@ -5,7 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+### Changed
+- Repository switched from `PRIVATE` to `PUBLIC` (MIT License), unlocking free unlimited standard GitHub Actions runners and community security features.
+- Upgraded GitHub Actions to `gradle/actions/setup-gradle@v6`, `actions/setup-java@v6`, and `actions/upload-artifact@v7` (addresses upstream npm vulnerabilities and Node.js 20 deprecations).
+
 ### Fixed
+- Reverted `androidx.core:core-ktx` from `1.20.0` back to `1.15.0` to restore green `AGP 8.7.3` / `compileSdk 35` builds (`1.20.0` requires `AGP 9.1.0+` and `compileSdk 37`).
 - Upgraded `actions/checkout` from `v4` to `v7` across all workflows to support this repository's SHA-256 Git object format.
 - Upgraded `android-actions/setup-android` from `v3` to `v4` (with explicit `platforms;android-35` and `build-tools;35.0.0`) to fix failure caused by the removed legacy `tools` SDK package.
 
