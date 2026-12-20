@@ -14,6 +14,8 @@ Last updated: `2026-12-20`
 ### Workflow Compatibility Notes
 - **SHA-256 repository format**: `nitinvashisht/expense-planner` uses Git's SHA-256 object format, so all workflows must use **`actions/checkout@v7`** (earlier `v4` fails to fetch refs).
 - **Android SDK setup**: Workflows use **`android-actions/setup-android@v4`** with explicit `platform-tools platforms;android-35 build-tools;35.0.0` (earlier `v3` fails trying to install the removed `tools` package).
+- **Node 24 / security-patched actions**: `actions/setup-java@v6`, `actions/upload-artifact@v7`, and `gradle/actions/setup-gradle@v6`.
+- **AndroidX baseline**: `androidx.core:core-ktx` stays pinned to `1.15.0` until the coordinated AGP 9.x + Kotlin 2.5 + `compileSdk 37` upgrade (`1.20.0` requires AGP 9.1+ and SDK 37).
 
 ## How to Download & Try the Android App on Your Phone
 
@@ -26,10 +28,10 @@ Last updated: `2026-12-20`
 
 | Repo Visibility | Standard Linux Runner | Standard macOS Runner | Artifact Storage |
 | :--- | :--- | :--- | :--- |
-| **`PRIVATE`** (current) | Draws from \$12/mo free allowance (~2,000 min/mo) | \$0.062/min (~193 min burns the whole \$12/mo) | 500 MB free (shared with Packages) |
-| **`PUBLIC`** (planned later) | **Free & unlimited** | **Free & unlimited** | Generous OSS limits + free CodeQL |
+| **`PRIVATE`** | Draws from \$12/mo free allowance (~2,000 min/mo) | \$0.062/min (~193 min burns the whole \$12/mo) | 500 MB free (shared with Packages) |
+| **`PUBLIC`** *(current — switched 2026-12-20)* | **Free & unlimited** | **Free & unlimited** | Generous OSS limits + free CodeQL |
 
-> Keep `ci-ios-check.yml` manual-only until the repo is switched to `PUBLIC`.
+> Enable **Dependabot alerts**, **Secret scanning + Push protection**, and **CodeQL** in GitHub **Settings → Code security** (free for public repos).
 
 ## Phase 2: Signed Releases & Store Publishing Costs
 - GitHub Secrets needed when signing release builds: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
