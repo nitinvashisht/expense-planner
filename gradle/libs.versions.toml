@@ -1,6 +1,6 @@
 [versions]
 agp = "8.7.3"
-kotlin = "2.1.0"
+kotlin = "2.5.0"
 sqldelight = "2.0.2"
 coroutines = "1.9.0"
 datetime = "0.6.1"
