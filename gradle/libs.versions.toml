@@ -6,7 +6,7 @@ coroutines = "1.9.0"
 datetime = "0.6.1"
 composeBom = "2024.12.01"
 androidxActivityCompose = "1.9.3"
-androidxCoreKtx = "1.15.0"
+androidxCoreKtx = "1.20.0"
 androidxLifecycle = "2.8.7"
 junit = "4.13.2"
 
