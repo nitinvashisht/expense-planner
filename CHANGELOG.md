@@ -5,6 +5,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+### Fixed
+- Upgraded `actions/checkout` from `v4` to `v7` across all workflows to support this repository's SHA-256 Git object format.
+- Upgraded `android-actions/setup-android` from `v3` to `v4` (with explicit `platforms;android-35` and `build-tools;35.0.0`) to fix failure caused by the removed legacy `tools` SDK package.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added
