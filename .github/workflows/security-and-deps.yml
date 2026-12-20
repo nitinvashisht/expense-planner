@@ -1,0 +1,49 @@
+name: Security & Offline Checks
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  schedule:
+    - cron: "0 6 * * 1" # Weekly Monday check
+
+permissions:
+  contents: read
+
+jobs:
+  offline-policy-check:
+    name: Verify MVP Offline-Only Invariants
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check AndroidManifest has no INTERNET permission
+        run: |
+          python3 - <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          ns = "{http://schemas.android.com/apk/res/android}name"
+          perms = [el.attrib.get(ns) for el in ET.parse("androidApp/src/main/AndroidManifest.xml").getroot().findall("uses-permission")]
+          if "android.permission.INTERNET" in perms:
+              print("::error::android.permission.INTERNET is not allowed during the offline-only MVP phase.")
+              sys.exit(1)
+          print(f"OK: No INTERNET permission declared. Permissions: {perms}")
+          PY
+
+      - name: Check commonMain has no Android imports
+        run: |
+          if grep -rn "^import android\." shared/src/commonMain/; then
+            echo "::error::Android imports found in shared/src/commonMain/ — breaks future iOS portability!"
+            exit 1
+          fi
+          echo "OK: shared/src/commonMain/ is platform-independent."
+
+      - name: Check live docs files exist
+        run: |
+          for file in docs/README.md docs/architecture/overview.md docs/features/README.md docs/database/schema.md CHANGELOG.md; do
+            test -f "$file" || { echo "::error::Missing live documentation file: $file"; exit 1; }
+          done
+          echo "OK: Core live documentation files present."
+
+  # Note: Enable CodeQL workflow once the repository is switched from PRIVATE to PUBLIC
+  # (GitHub Advanced Security / CodeQL is free for public repositories).
